@@ -1,180 +1,644 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aswin M Kumar - Portfolio</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-  </head>
-  <body>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="themeColorMeta" content="#F4F6FB" />
+  <title>Aswin M. Kumar | Portfolio</title>
+  <meta name="description" content="AI/AIoT, Full-Stack &amp; Flutter Engineer. B.Tech EEE '27 at College of Engineering Trivandrum." />
 
-    <!-- ═══════════════ NAVIGATION ═══════════════ -->
-    <nav class="navbar">
-      <div class="nav-container">
-        <div class="nav-logo">
-          <span class="logo-text">Aswin M Kumar</span>
-        </div>
-        <div class="nav-menu" id="primary-navigation">
-          <a href="index.html" class="nav-link">Home</a>
-          <a href="about.html" class="nav-link">About</a>
-          <a href="experience.html" class="nav-link">Experience</a>
-          <a href="skills.html" class="nav-link">Skills</a>
-          <a href="projects.html" class="nav-link">Projects</a>
-          <a href="certificates.html" class="nav-link">Certificates</a>
-          <a href="contact.html" class="nav-link">Contact</a>
-          <button class="theme-toggle" id="themeToggle">
-            <span class="material-icons">light_mode</span>
-          </button>
-        </div>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
-          <span></span><span></span><span></span>
+  <script>
+    (function () {
+      var theme = 'light';
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'dark' || stored === 'light') theme = stored;
+      } catch (error) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#070B14' : '#F4F6FB');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--one"></div>
+    <div class="ambient-orb ambient-orb--two"></div>
+    <div class="ambient-orb ambient-orb--three"></div>
+  </div>
+
+  <div class="navbar-wrapper">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="#" class="nav-logo">Aswin M. Kumar</a>
+      <div class="nav-links">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#leadership" class="nav-link">Leadership</a>
+        <a href="#playground" class="nav-link">Playground</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Switch to dark mode">
+          <span class="theme-toggle-track">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+            </svg>
+            <span class="theme-toggle-thumb" aria-hidden="true"></span>
+          </span>
+        </button>
+        <a href="https://aswin-m-kumar.github.io/resume/Aswin_M_Kumar-Resume.pdf" class="resume-btn" target="_blank" rel="noopener">Resume ↗</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation menu" aria-controls="mobileDrawer" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
     </nav>
+  </div>
 
-    <!-- ═══════════════ HERO ═══════════════ -->
-    <section id="home" class="hero">
-      <div class="hero-container">
-        <div class="hero-content">
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true" inert>
+    <div class="mobile-drawer-content">
+      <a href="#work" class="mobile-drawer-link">Work</a>
+      <a href="#experience" class="mobile-drawer-link">Experience</a>
+      <a href="#skills" class="mobile-drawer-link">Skills</a>
+      <a href="#leadership" class="mobile-drawer-link">Leadership</a>
+      <a href="#playground" class="mobile-drawer-link">Playground</a>
+      <a href="#contact" class="mobile-drawer-link">Contact</a>
+      <a href="https://aswin-m-kumar.github.io/resume/Aswin_M_Kumar-Resume.pdf" class="resume-btn" target="_blank" rel="noopener">Resume ↗</a>
+    </div>
+  </div>
 
-          <!-- Text side -->
-          <div class="hero-text" data-reveal="fade-up" data-delay="100">
-            <p class="hero-subtitle">&gt; Identifying Subject...</p>
-            <h1 class="hero-title glitch-effect" data-text="ASWIN M KUMAR">ASWIN M KUMAR</h1>
-            <div class="hero-terminal">
-              <p><span>&gt;</span> Threat Level: High</p>
-              <p><span>&gt;</span> Skills: Embedded Systems / AI-ML / PCB Design / Full-Stack</p>
-              <p><span>&gt;</span> College of Engineering Trivandrum (CET), KTU — S6, EEE</p>
+  <main class="container">
+
+    <section id="hero" class="section hero">
+      <div class="hero-card glass-card">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow-badge">B.TECH EEE '27 · COLLEGE OF ENGINEERING TRIVANDRUM</span>
+            <h1 class="hero-title">Aswin M. Kumar</h1>
+            <h2 class="hero-role">AI/AIoT, Full-Stack &amp; Flutter Engineer · Power &amp; Embedded Systems</h2>
+            <p class="hero-summary">
+              Final-year EEE student at CET who works across hardware and software: LLM-powered web apps, Flutter mobile apps, and Simulink models for hydrogen marine propulsion. Leads the CGPU Student Wing and helps run placement and internship activity at CET.
+            </p>
+            <div class="cta-group">
+              <a href="#work" class="btn btn-primary">View Featured Work</a>
+              <a href="https://aswin-m-kumar.github.io/resume/Aswin_M_Kumar-Resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Resume ↗</a>
             </div>
-            <div class="hero-buttons">
-              <a href="projects.html" class="btn btn-primary">[ UNLEASH_PROJECTS ]</a>
-              <a href="https://aswin-m-kumar.github.io/resume/Aswin_M_Kumar-Resume.pdf"
-                 class="btn btn-secondary" target="_blank">
-                <span class="material-icons">description</span>
-                [ Download_Specs ]
-              </a>
+          </div>
+
+          <div class="hero-visual">
+            <div class="portrait-frame">
+              <img src="asset/pfp.png" alt="Portrait of Aswin M. Kumar" class="portrait-img" width="340" height="340" decoding="async" />
             </div>
-            <div class="home-contact-methods" aria-label="Contact Methods">
-              <h2>Contact Methods</h2>
-              <div class="contact-info">
-                <div class="contact-item">
-                  <span class="material-icons">email</span>
-                  <div>
-                    <h4>Email</h4>
-                    <a href="mailto:aswin2k03.mk@gmail.com">aswin2k03.mk@gmail.com</a>
-                  </div>
-                </div>
-                <div class="contact-item">
-                  <svg class="icon-linkedin" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.29c-.97 0-1.75-.79-1.75-1.76s.78-1.75 1.75-1.75 1.75.78 1.75 1.75-.78 1.76-1.75 1.76zm13.5 10.29h-3v-4.5c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.58h-3v-9h2.89v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.59v4.72z"/>
-                  </svg>
-                  <div>
-                    <h4>LinkedIn</h4>
-                    <a href="https://www.linkedin.com/in/aswinmkumar" target="_blank">linkedin.com/in/aswinmkumar</a>
-                  </div>
-                </div>
-                <div class="contact-item">
-                  <svg class="icon-github" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.867 8.184 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.004.07 1.532 1.032 1.532 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.339-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.987 1.029-2.686-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.025A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.338 1.909-1.295 2.748-1.025 2.748-1.025.546 1.378.202 2.397.1 2.65.64.699 1.028 1.593 1.028 2.686 0 3.847-2.338 4.695-4.566 4.944.359.309.678.919.678 1.852 0 1.336-.012 2.417-.012 2.747 0 .268.18.579.688.481C19.135 20.2 22 16.447 22 12.021 22 6.484 17.523 2 12 2z"/>
-                  </svg>
-                  <div>
-                    <h4>GitHub</h4>
-                    <a href="https://github.com/aswin-m-kumar" target="_blank">github.com/aswin-m-kumar</a>
-                  </div>
-                </div>
-                <div class="contact-item">
-                  <svg class="icon-instagram" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.056 1.97.24 2.43.41a4.92 4.92 0 0 1 1.77 1.03 4.92 4.92 0 0 1 1.03 1.77c.17.46.354 1.26.41 2.43.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.24 1.97-.41 2.43a4.92 4.92 0 0 1-1.03 1.77 4.92 4.92 0 0 1-1.77 1.03c-.46.17-1.26.354-2.43.41-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.97-.24-2.43-.41a4.92 4.92 0 0 1-1.77-1.03 4.92 4.92 0 0 1-1.03-1.77c-.17-.46-.354-1.26-.41-2.43C2.212 15.784 2.2 15.4 2.2 12.2s.012-3.584.07-4.85c.056-1.17.24-1.97.41-2.43a4.92 4.92 0 0 1 1.03-1.77 4.92 4.92 0 0 1 1.77-1.03c.46-.17 1.26-.354 2.43-.41C8.416 2.212 8.8 2.2 12 2.2zm0-2.2C8.736 0 8.332.013 7.052.072 5.77.13 4.77.31 4.01.54a7.07 7.07 0 0 0-2.56 1.64A7.07 7.07 0 0 0 .54 4.01c-.23.76-.41 1.76-.468 3.042C.013 8.332 0 8.736 0 12c0 3.264.013 3.668.072 4.948.058 1.282.238 2.282.468 3.042a7.07 7.07 0 0 0 1.64 2.56 7.07 7.07 0 0 0 2.56 1.64c.76.23 1.76.41 3.042.468C8.332 23.987 8.736 24 12 24s3.668-.013 4.948-.072c1.282-.058 2.282-.238 3.042-.468a7.07 7.07 0 0 0 2.56-1.64 7.07 7.07 0 0 0 1.64-2.56c.23-.76.41-1.76.468-3.042.059-1.28.072-1.684.072-4.948s-.013-3.668-.072-4.948c-.058-1.282-.238-2.282-.468-3.042a7.07 7.07 0 0 0-1.64-2.56A7.07 7.07 0 0 0 19.99.54c-.76-.23-1.76-.41-3.042-.468C15.668.013 15.264 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm7.844-10.406a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/>
-                  </svg>
-                  <div>
-                    <h4>Instagram</h4>
-                    <a href="https://www.instagram.com/_aswin_m_kumar" target="_blank">@_aswin_m_kumar</a>
-                  </div>
-                </div>
+            <div class="stat-badges">
+              <div class="stat-badge-card">
+                <span class="stat-icon"><span class="material-icons">school</span></span>
+                <span>CGPA 8.06 · CET '27</span>
+              </div>
+              <div class="stat-badge-card">
+                <span class="stat-icon"><span class="material-icons">badge</span></span>
+                <span>Admin Head · CGPU Student Wing</span>
+              </div>
+              <div class="stat-badge-card">
+                <span class="stat-icon"><span class="material-icons">groups</span></span>
+                <span>2,116 Registrations · ICC Aptitude Series</span>
+              </div>
+              <div class="stat-badge-card">
+                <span class="stat-icon"><span class="material-icons">emoji_events</span></span>
+                <span>Top 10 / 133 · Satwa Hackathon</span>
               </div>
             </div>
-            <!-- Profile pic inside main box -->
-            <!-- Social proof strip -->
-              <div class="hero-proof">
-                <div class="proof-item">
-                  <span class="proof-num">Top 10</span>
-                  <span class="proof-label">Satwa Hackathon</span>
-                </div>
-                <div class="proof-divider"></div>
-                <div class="proof-item">
-                  <span class="proof-num">5+</span>
-                  <span class="proof-label">Live Projects</span>
-                </div>
-                <div class="proof-divider"></div>
-                <div class="proof-item">
-                  <span class="proof-num">S6</span>
-                  <span class="proof-label">EEE @ CET</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="hero-side" data-reveal="fade-up" data-delay="300">
-              <!-- Profile pic -->
-              <div class="hero-image-placeholder containment-portrait">
-                <div class="containment-photo-wrap">
-                  <img src="asset/pfp.png" alt="Profile Picture" class="containment-photo" decoding="async" fetchpriority="high" />
-                  <span class="scan-line" aria-hidden="true"></span>
-                  <span class="corner tl" aria-hidden="true"></span>
-                  <span class="corner tr" aria-hidden="true"></span>
-                  <span class="corner bl" aria-hidden="true"></span>
-                  <span class="corner br" aria-hidden="true"></span>
-                </div>
-                <p class="containment-label">[ SUBJECT_VISUAL ]</p>
-              </div>
-
-              <!-- Floating cards -->
-              <div class="hero-visual">
-                <div class="floating-card">
-                  <div class="card-content">
-                    <span class="material-icons">engineering</span>
-                    <h3>EEE Student</h3>
-                    <p>3rd Year</p>
-                  </div>
-                </div>
-                <div class="floating-card">
-                  <div class="card-content">
-                    <span class="material-icons">psychology</span>
-                    <h3>AI/ML Enthusiast</h3>
-                    <p>Machine Learning &amp; Data Science</p>
-                  </div>
-                </div>
-                <div class="floating-card">
-                  <div class="card-content">
-                    <span class="material-icons">devices_other</span>
-                    <h3>IoT Developer</h3>
-                    <p>ESP32, Arduino, Embedded</p>
-                  </div>
-                </div>
-                <div class="floating-card">
-                  <div class="card-content">
-                    <span class="material-icons">recycling</span>
-                    <h3>Sustainability</h3>
-                    <p>Green Tech Projects</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+          </div>
         </div>
-      </div>
-      <div class="scroll-indicator">
-        <span class="material-icons">keyboard_arrow_down</span>
       </div>
     </section>
 
-    <!-- ═══════════════ FOOTER ═══════════════ -->
-    <footer class="footer">
-      <div class="container">
-        <p>&copy; 2025 Aswin M Kumar. Built with passion and code.</p>
-      </div>
-    </footer>
+    <section id="tracks" class="section">
+      <h3 class="section-title">Two Engineering Tracks</h3>
+      <p class="section-subtitle">Software and hardware, built end to end.</p>
 
-    <script src="script.js"></script>
-  </body>
+      <div class="glass-card tracks-strip">
+        <article class="track-card">
+          <div class="track-top">
+            <span class="track-icon"><span class="material-icons">auto_awesome</span></span>
+            <span class="track-index">Track 01</span>
+          </div>
+          <h4 class="track-title">AI / AIoT &amp; Product Engineering</h4>
+          <p class="track-desc">LLM applications, full-stack web platforms (React 19, Flask, FastAPI, PostgreSQL), and offline-first Flutter mobile apps.</p>
+        </article>
+
+        <article class="track-card">
+          <div class="track-top">
+            <span class="track-icon"><span class="material-icons">electrical_services</span></span>
+            <span class="track-index">Track 02</span>
+          </div>
+          <h4 class="track-title">Core Electrical &amp; Embedded</h4>
+          <p class="track-desc">Power electronics, MATLAB/Simulink motor &amp; fuel-cell modeling, embedded microcontrollers, and KiCAD PCB design.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <h3 class="section-title">Featured Projects</h3>
+      <p class="section-subtitle">Live products, completed builds, and engineering work in progress.</p>
+
+      <div class="flagship-grid">
+        <article class="glass-card flagship-card">
+          <div class="card-top">
+            <div class="project-title-row">
+              <h4 class="project-title">InternBuddy CET</h4>
+              <span class="status-pill status-pill--live">Featured · Live</span>
+            </div>
+            <p class="project-desc">
+              Resume-to-internship fit analyzer accepting links, text, or poster images. Uses NVIDIA NIM (Llama 3.1) for structured requirement extraction and a deterministic weighted match score (50% required, 20% preferred, 15% project evidence, 15% eligibility), secured with Google OAuth, CSRF, and SSRF protection. Also expanded into a Flutter mobile app (UI/UX design contribution).
+            </p>
+            <div class="tech-tags-wrapper">
+              <span class="tech-tag">Flask</span>
+              <span class="tech-tag">React 19 + Vite</span>
+              <span class="tech-tag">Neon PostgreSQL</span>
+              <span class="tech-tag">Llama 3.1</span>
+              <span class="tech-tag">Flutter</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://aswin-m-kumar.github.io/InternBuddy_CET" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Live ↗</a>
+            <a href="https://github.com/aswin-m-kumar/InternBuddy_CET" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="glass-card flagship-card">
+          <div class="card-top">
+            <div class="project-title-row">
+              <h4 class="project-title">Pocket Lens</h4>
+              <span class="status-pill status-pill--complete">Completed</span>
+            </div>
+            <p class="project-desc">
+              Offline-first Android expense tracker featuring a period-filtered dashboard, category breakdown, interactive fl_chart donut chart, insights carousel, quick-add amount suggestions, and searchable transaction history with swipe-to-delete and edit sheets.
+            </p>
+            <div class="tech-tags-wrapper">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Riverpod v2</span>
+              <span class="tech-tag">Isar</span>
+              <span class="tech-tag">fl_chart</span>
+              <span class="tech-tag">Clean Architecture</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://github.com/aswin-m-kumar/Pocket_Lens" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="glass-card flagship-card">
+          <div class="card-top">
+            <div class="project-title-row">
+              <h4 class="project-title">InternAgent</h4>
+              <span class="status-pill status-pill--live">Live</span>
+            </div>
+            <p class="project-desc">
+              Automated PR engine that scrapes internship URLs to generate Instagram poster copy and WhatsApp captions, deployed on Render with SSRF protection, rate limiting, and security hardening.
+            </p>
+            <div class="tech-tags-wrapper">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Flask</span>
+              <span class="tech-tag">BeautifulSoup</span>
+              <span class="tech-tag">NVIDIA NIM</span>
+              <span class="tech-tag">Render</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://aswin-m-kumar.github.io/Intern_Agent" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Live ↗</a>
+            <a href="https://github.com/aswin-m-kumar/Intern_Agent" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="glass-card flagship-card">
+          <div class="card-top">
+            <div class="project-title-row">
+              <h4 class="project-title">Nucleus</h4>
+              <span class="status-pill status-pill--live">Live · Hackathon</span>
+            </div>
+            <p class="project-desc">
+              Solo-built HR goal-setting and tracking portal created for the AtomQuest 1.0 hackathon.
+            </p>
+            <div class="tech-tags-wrapper">
+              <span class="tech-tag">React 19</span>
+              <span class="tech-tag">Vite</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">Supabase</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="https://nucleus-phi.vercel.app" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Live ↗</a>
+          </div>
+        </article>
+
+        <article class="glass-card flagship-card">
+          <div class="card-top">
+            <div class="project-title-row">
+              <h4 class="project-title">Hydrogen Fuel-Cell Marine Propulsion Model</h4>
+              <span class="status-pill status-pill--progress">Final Year Project · In Progress</span>
+            </div>
+            <p class="project-desc">
+              MATLAB/Simulink R2024b simulation targeting a fuel cell, DC link, 7-level cascaded H-bridge inverter, FOC, PMSM, and propeller load (currently at open-loop 2-level inverter driving a PMSM).
+            </p>
+            <div class="tech-tags-wrapper">
+              <span class="tech-tag">MATLAB/Simulink R2024b</span>
+              <span class="tech-tag">Power Electronics</span>
+              <span class="tech-tag">PMSM</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card flagship-card">
+          <div class="card-top">
+            <div class="project-title-row">
+              <h4 class="project-title">Trash Nada</h4>
+              <span class="status-pill status-pill--award">Top-10 National Finalist</span>
+            </div>
+            <p class="project-desc">
+              Smart waste collection app ranked Top 10 among 133 teams at the Satwa National Hackathon.
+            </p>
+            <div class="tech-tags-wrapper">
+              <span class="tech-tag">AI/ML</span>
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Sustainability</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h4 class="substrip-heading">Additional Builds &amp; Simulations</h4>
+      <div class="substrip-grid">
+        <article class="glass-card substrip-card">
+          <div class="substrip-header">
+            <h5>PMSM FOC Simulation</h5>
+            <span class="status-pill status-pill--progress status-pill--sm">In Progress</span>
+          </div>
+          <p>Staged 10 kHz PWM Field-Oriented Control simulation in Simulink.</p>
+        </article>
+
+        <article class="glass-card substrip-card">
+          <div class="substrip-header">
+            <h5>Off-Grid Solar Plant Design (CET Machines Lab Block)</h5>
+            <span class="status-pill status-pill--complete status-pill--sm">Completed · Group Mini Project</span>
+          </div>
+          <p>Contributed site location survey, sizing calculations, and final technical report.</p>
+        </article>
+
+        <article class="glass-card substrip-card">
+          <div class="substrip-header">
+            <h5>Placement Tracker</h5>
+            <span class="status-pill status-pill--progress status-pill--sm">In Progress</span>
+          </div>
+          <p>Offline Flutter app for tracking job applications and deadlines.</p>
+        </article>
+
+        <article class="glass-card substrip-card">
+          <div class="substrip-header">
+            <h5><a href="https://aswin-m-kumar.github.io/Not_KTU_Results/" target="_blank" rel="noopener">Not_KTU_Results ↗</a></h5>
+            <span class="status-pill status-pill--award status-pill--sm">Featured @ TinkerHub Useless Projects 2.0</span>
+          </div>
+          <p>Satirical KTU results portal parody.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <h3 class="section-title">Experience</h3>
+      <p class="section-subtitle">Internships and hands-on technical team work.</p>
+
+      <div class="experience-list">
+        <article class="glass-card experience-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Flutter Developer Intern</div>
+              <div class="exp-company">Qurocare</div>
+            </div>
+            <span class="exp-duration">Jun 2026 – Aug 2026 · On-site</span>
+          </div>
+          <p class="exp-desc">
+            Squad Lead of Squad 2 (9 members) in the QuroSuper10 cohort; built the Care Plans feature using Flutter, Clean Architecture, BLoC, and Supabase, and presented at Demo Day.
+          </p>
+        </article>
+
+        <article class="glass-card experience-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Flutter Intern</div>
+              <div class="exp-company">PgBee</div>
+            </div>
+            <span class="exp-duration">Dec 2025 – Apr 2026 · On-site, Thiruvananthapuram</span>
+          </div>
+          <p class="exp-desc">
+            Built the frontend of the PgBee Students App (PG and hostel discovery), implementing 7 screens (splash, login, home, inbox, profile, settings, T&amp;C) from Figma designs in a production Git workflow alongside the design team.
+          </p>
+        </article>
+
+        <article class="glass-card experience-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">IoT Intern</div>
+              <div class="exp-company">Keltron Advanced Studies</div>
+            </div>
+            <span class="exp-duration">Jun 2025 · 1 Month, On-site</span>
+          </div>
+          <p class="exp-desc">
+            Worked with sensors, microcontrollers, data communication protocols, and end-to-end IoT pipeline design.
+          </p>
+        </article>
+
+        <article class="glass-card experience-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Technical Team Member</div>
+              <div class="exp-company">Delta Automations</div>
+            </div>
+            <span class="exp-duration">Dec 2024 – Present</span>
+          </div>
+          <p class="exp-desc">
+            Contributed to a computer-vision weed-detection robot built with Python and OpenCV.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h3 class="section-title">Skills &amp; Coursework</h3>
+      <p class="section-subtitle">Verified tools, platforms, and engineering fundamentals.</p>
+
+      <div class="stack-grid">
+        <div class="glass-card stack-group">
+          <div class="stack-group-title">
+            <span class="material-icons">code</span>
+            <span>Languages</span>
+          </div>
+          <div class="pills-flex">
+            <span class="stack-pill">Python</span>
+            <span class="stack-pill">C</span>
+            <span class="stack-pill">Java (Coursework)</span>
+            <span class="stack-pill">Dart</span>
+          </div>
+        </div>
+
+        <div class="glass-card stack-group">
+          <div class="stack-group-title">
+            <span class="material-icons">devices</span>
+            <span>App &amp; Web</span>
+          </div>
+          <div class="pills-flex">
+            <span class="stack-pill">Flutter</span>
+            <span class="stack-pill">Riverpod</span>
+            <span class="stack-pill">BLoC</span>
+            <span class="stack-pill">React</span>
+            <span class="stack-pill">Vite</span>
+            <span class="stack-pill">Flask</span>
+            <span class="stack-pill">FastAPI</span>
+          </div>
+        </div>
+
+        <div class="glass-card stack-group">
+          <div class="stack-group-title">
+            <span class="material-icons">storage</span>
+            <span>Data &amp; AI</span>
+          </div>
+          <div class="pills-flex">
+            <span class="stack-pill">Supabase</span>
+            <span class="stack-pill">PostgreSQL</span>
+            <span class="stack-pill">Isar</span>
+            <span class="stack-pill">LLM APIs (NVIDIA NIM)</span>
+            <span class="stack-pill">OpenCV</span>
+          </div>
+        </div>
+
+        <div class="glass-card stack-group">
+          <div class="stack-group-title">
+            <span class="material-icons">memory</span>
+            <span>Embedded</span>
+          </div>
+          <div class="pills-flex">
+            <span class="stack-pill">8051</span>
+            <span class="stack-pill">8085</span>
+            <span class="stack-pill">Arduino</span>
+            <span class="stack-pill">ESP32</span>
+            <span class="stack-pill">I2C</span>
+            <span class="stack-pill">UART</span>
+            <span class="stack-pill">SPI</span>
+            <span class="stack-pill">KiCAD PCB Design</span>
+          </div>
+        </div>
+
+        <div class="glass-card stack-group">
+          <div class="stack-group-title">
+            <span class="material-icons">bolt</span>
+            <span>Power Electronics</span>
+          </div>
+          <div class="pills-flex">
+            <span class="stack-pill">MATLAB/Simulink</span>
+            <span class="stack-pill">SCR</span>
+            <span class="stack-pill">MOSFET</span>
+            <span class="stack-pill">IGBT</span>
+            <span class="stack-pill">Rectifiers</span>
+            <span class="stack-pill">Inverters</span>
+            <span class="stack-pill">Choppers</span>
+          </div>
+        </div>
+
+        <div class="glass-card stack-group">
+          <div class="stack-group-title">
+            <span class="material-icons">shield</span>
+            <span>Security &amp; Tools</span>
+          </div>
+          <div class="pills-flex">
+            <span class="stack-pill">CSRF</span>
+            <span class="stack-pill">SSRF</span>
+            <span class="stack-pill">Rate Limiting</span>
+            <span class="stack-pill">Git</span>
+            <span class="stack-pill">GitHub</span>
+            <span class="stack-pill">Vercel</span>
+            <span class="stack-pill">Render</span>
+            <span class="stack-pill">LaTeX</span>
+          </div>
+        </div>
+
+        <div class="glass-card stack-group stack-group--wide">
+          <div class="stack-group-title">
+            <span class="material-icons">school</span>
+            <span>Core Coursework &amp; Credentials</span>
+          </div>
+          <div class="pills-flex">
+            <span class="stack-pill">Control Systems</span>
+            <span class="stack-pill">Renewable Energy</span>
+            <span class="stack-pill">Power Electronics &amp; Drives</span>
+          </div>
+          <p class="stack-note">
+            State-space, canonical forms, and state transition matrices; solar angles, PEM fuel cells, and EIS with NanoVNA. Currently exploring VLSI through HDLBits and VSD SKY130. Certifications: Claude Code in Action, Claude 101 (Anthropic), and Google AI Essentials.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" class="section">
+      <h3 class="section-title">Leadership, Campus Roles &amp; Achievements</h3>
+      <p class="section-subtitle">Campus leadership, outreach, and technical society involvement.</p>
+
+      <div class="leadership-grid">
+        <article class="glass-card leadership-card">
+          <div class="leadership-header">
+            <div>
+              <div class="leadership-role">Administrative Head</div>
+              <div class="leadership-org">CGPU Student Wing, CET</div>
+            </div>
+            <span class="leadership-duration">Jul 2026 – Present</span>
+          </div>
+          <p class="leadership-desc">
+            Leads Media, Design, Research, and Operations leads; established the Media team; coordinated TCS Tech Day '26 at CET; drafts company placement outreach.
+          </p>
+        </article>
+
+        <article class="glass-card leadership-card">
+          <div class="leadership-header">
+            <div>
+              <div class="leadership-role">PR Coordinator</div>
+              <div class="leadership-org">Internship Cell CET</div>
+            </div>
+            <span class="leadership-duration">Mar 2026 – Present</span>
+          </div>
+          <p class="leadership-desc">
+            Coordinated the six-week Aptitude Test Series (2,116 registrations across 82 institutions).
+          </p>
+        </article>
+
+        <article class="glass-card leadership-card">
+          <div class="leadership-header">
+            <div>
+              <div class="leadership-role">PR Coordinator</div>
+              <div class="leadership-org">EEE Department, CET</div>
+            </div>
+            <span class="leadership-duration">Apr 2026 – Present</span>
+          </div>
+        </article>
+
+        <article class="glass-card leadership-card">
+          <div class="leadership-header">
+            <div>
+              <div class="leadership-role">Treasurer</div>
+              <div class="leadership-org">SAE INDIA CET</div>
+            </div>
+            <span class="leadership-duration">Jun 2026 – Present</span>
+          </div>
+          <p class="leadership-desc">
+            Previously Membership Coordinator and Event Organiser.
+          </p>
+        </article>
+
+        <article class="glass-card leadership-card leadership-card--wide">
+          <div class="leadership-header">
+            <div>
+              <div class="leadership-role">Technical &amp; Society Teams</div>
+              <div class="leadership-org">ASME CET · EVolve Racing CET</div>
+            </div>
+          </div>
+          <p class="leadership-desc">
+            Subpanel Member (Publicity) at ASME CET; Suspension &amp; Steering team member at EVolve Racing CET.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="playground" class="section">
+      <h3 class="section-title">Interactive Playground</h3>
+      <p class="section-subtitle">Two browser-based games built from scratch.</p>
+
+      <div class="glass-card playground-banner">
+        <a href="orbital-dodge.html" class="playground-card">
+          <span class="playground-icon"><span class="material-icons">rocket_launch</span></span>
+          <div>
+            <div class="playground-title">Orbital Dodge</div>
+            <div class="playground-desc">Canvas Endurance Game</div>
+          </div>
+          <span class="playground-cta">Play Game ↗</span>
+        </a>
+
+        <a href="game.html" class="playground-card">
+          <span class="playground-icon"><span class="material-icons">lightbulb</span></span>
+          <div>
+            <div class="playground-title">Circuit Master</div>
+            <div class="playground-desc">5-Level Grid Logic Puzzle</div>
+          </div>
+          <span class="playground-cta">Play Game ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h3 class="section-title">Contact</h3>
+      <p class="section-subtitle">Get in touch for collaborations or opportunities.</p>
+
+      <div class="contact-container">
+        <div class="glass-card contact-info-card">
+          <div>
+            <div class="contact-label">DIRECT EMAIL</div>
+            <div class="copy-email-box">
+              <span class="email-address" id="emailText">aswin2k03.mk@gmail.com</span>
+              <button class="btn-copy" id="copyEmailBtn" type="button">Copy Email</button>
+            </div>
+          </div>
+
+          <div class="social-links-list">
+            <a href="https://github.com/aswin-m-kumar" target="_blank" rel="noopener" class="social-link-item">
+              <svg class="social-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.867 8.184 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.004.07 1.532 1.032 1.532 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.339-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.987 1.029-2.686-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.025A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.338 1.909-1.295 2.748-1.025 2.748-1.025.546 1.378.202 2.397.1 2.65.64.699 1.028 1.593 1.028 2.686 0 3.847-2.338 4.695-4.566 4.944.359.309.678.919.678 1.852 0 1.336-.012 2.417-.012 2.747 0 .268.18.579.688.481C19.135 20.2 22 16.447 22 12.021 22 6.484 17.523 2 12 2z"/></svg>
+              <span>github.com/aswin-m-kumar ↗</span>
+            </a>
+            <a href="https://linkedin.com/in/aswinmkumar" target="_blank" rel="noopener" class="social-link-item">
+              <svg class="social-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.29c-.97 0-1.75-.79-1.75-1.76s.78-1.75 1.75-1.75 1.75.78 1.75 1.75-.78 1.76-1.75 1.76zm13.5 10.29h-3v-4.5c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.58h-3v-9h2.89v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.59v4.72z"/></svg>
+              <span>linkedin.com/in/aswinmkumar ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="glass-card contact-form-card">
+          <form id="contactForm" action="https://formspree.io/f/mvgqbrko" method="POST">
+            <div class="form-group">
+              <label for="contactName" class="sr-only">Your Name</label>
+              <input type="text" name="name" id="contactName" class="form-input" placeholder="Your Name" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail" class="sr-only">Your Email</label>
+              <input type="email" name="email" id="contactEmail" class="form-input" placeholder="Your Email" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage" class="sr-only">Your Message</label>
+              <textarea name="message" id="contactMessage" class="form-textarea" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" id="contactSubmitBtn" class="btn btn-primary form-submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast-notification" id="copyToast" role="status" aria-live="polite">Email copied to clipboard!</div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Aswin M. Kumar. Built with pure HTML5, CSS3, and Vanilla JS.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>

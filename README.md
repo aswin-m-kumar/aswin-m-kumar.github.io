@@ -1,88 +1,94 @@
 <div align="center">
-  <h1>🌐 Aswin M Kumar - Personal Portfolio Website</h1>
+  <h1>Aswin M. Kumar - Personal Portfolio</h1>
   <p>
-    An interactive showcase of my skills, projects, achievements, and passion for Electrical and Electronics Engineering, embedded systems, AI, and app development.
+    A single-page Liquid Glass portfolio for an AI/AIoT, full-stack, Flutter, and power-systems engineer.
   </p>
   <p>
-    <a href="https://aswin-m-kumar.github.io"><b>🔗 Live Preview</b></a>
+    <a href="https://aswin-m-kumar.github.io"><b>Live Preview</b></a>
   </p>
 
   <p>
     <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
     <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
     <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-    <img src="https://img.shields.io/badge/Responsive-Design-brightgreen?style=for-the-badge" alt="Responsive" />
+    <img src="https://img.shields.io/badge/Liquid-Glass-38BDF8?style=for-the-badge" alt="Liquid Glass UI" />
   </p>
 </div>
 
 <hr />
 
-## 🧠 About This Website
+## Architecture
 
-This is a **fully responsive, animated, and interactive** multi-page portfolio built using HTML, CSS, and JavaScript. It features a unique **"Fun Zone"** with custom-built games. The design is modern, clean, and built strictly from scratch without relying on any external CSS frameworks like Bootstrap or Tailwind.
+Built with pure HTML5, CSS3, and Vanilla JS. There are no build tools, package managers, frameworks, or additional hosting platforms.
 
----
+- **Design System**: Liquid Glass surfaces with specular top highlights, translucent elevated fills, ambient radial orbs, and restrained blur.
+- **Single-Page Flow**: Smooth-scrolling sections with a sticky floating navbar, scroll-spy navigation, and a mobile glass drawer.
+- **Theme System**: A compact sun/moon pill switch toggles the complete color system on `data-theme`.
+- **Performance**: Blur is limited to primary cards, the navbar, buttons, floating metric badges, and drawer surfaces. Small tags and status pills intentionally remain flat. Mobile breakpoints reduce blur, and ambient motion respects `prefers-reduced-motion`.
+- **No Typewriter Effects**: The hero `<h1>` is present in the initial HTML and renders immediately.
 
-## ✨ Features
+## Liquid Glass Visual System
 
-- **📑 Multi-Page Architecture**: The site is logically organized to provide a clean user experience:
-  - **Main Landing Page**: A comprehensive overview of my journey and skills.
-  - **Experience Page**: Detailed insights into my internships and programs.
-  - **Fun Zone**: A dedicated area for interactive mini-games.
+The design system is defined with semantic custom properties in `styles.css`:
 
-- **🎮 Fun Zone**: A unique creative space showcasing my development logic, featuring:
-  - **Circuit Master**: A logic puzzle game testing Electrical Engineering fundamentals.
-  - **Orbital Dodge**: A fast-paced HTML canvas game to test your reflexes.
+- **Light theme**: base `#F4F6FB`, primary text `#0F172A`, secondary text `#475569`, glass fills at `rgba(255, 255, 255, 0.62)` and `rgba(255, 255, 255, 0.78)`, accent `#2563EB` / `#0284C7`.
+- **Dark theme**: base `#070B14`, primary text `#F8FAFC`, secondary text `#94A3B8`, glass fills at `rgba(15, 23, 42, 0.56)` and `rgba(15, 23, 42, 0.74)`, accent `#38BDF8` / `#818CF8`.
+- **Optics**: primary glass surfaces use `backdrop-filter: blur(18px) saturate(145%)`, reduced to `12px` on screens at or below 768px. Small tags and pills intentionally remain flat for speed.
+- **Statuses**: projects use semantic pills for live, completed, in-progress, and award states, with independent light/dark color tokens.
+- **Ambient layer**: three non-interactive radial orbs drift behind the page with GPU-friendly `translate3d()` animation. Motion is disabled when the user prefers reduced motion.
 
-- **📱 Fully Responsive Design**: Seamlessly adapts to all screen sizes, from mobile devices to ultrawide desktop monitors.
+## Light / Dark Mode
 
-- **🧾 Comprehensive Sections**: Detailed areas covering About Me, Skills, Featured Projects, and a dedicated gallery for Certificates & Achievements.
+- Light mode is the default.
+- The navbar toggle uses `role="switch"` with sun and moon icons and updates `aria-checked`.
+- The selected theme is stored in `localStorage` under the key `theme`.
+- `index.html`, `game.html`, and `orbital-dodge.html` read the same key so the selected state stays consistent across the site. The games keep their native dark arcade visuals.
+- To reset the preference, clear the `theme` key in browser storage and reload.
+- The theme is applied before the stylesheet loads to prevent a flash of the wrong theme.
 
-- **🎨 Modern UI/UX**: Includes elegant smooth scrolling, parallax effects, and interactive hover animations for an engaging experience.
+## Single-Page Sections
 
-- **🌗 Theme Toggle**: Built-in dark/light mode toggle adapting to user preferences.
+- **Hero**: Name, AI/AIoT and power-systems role, final-year CET bio, primary actions, portrait, and four glass metric chips (CGPA, CGPU leadership, ICC registrations, Satwa Hackathon).
+- **Two Engineering Tracks**: A two-column glass strip for AI/AIoT product engineering and core electrical/embedded systems.
+- **Featured Projects**: Six Liquid Glass project cards with status pills: InternBuddy CET, Pocket Lens, InternAgent, Nucleus, the in-progress Hydrogen Fuel-Cell Marine Propulsion model, and Trash Nada. A secondary strip covers the in-progress PMSM FOC simulation, the completed off-grid solar design mini project, the in-progress Placement Tracker, and Not_KTU_Results.
+- **Experience**: Qurocare, PgBee, Keltron Advanced Studies, and Delta Automations.
+- **Skills & Coursework**: Languages, App & Web, Data & AI, Embedded, Power Electronics, Security & Tools, plus a wide Core Coursework & Credentials card covering control systems, renewable energy, VLSI exploration, and Anthropic/Google certifications.
+- **Leadership**: CGPU Student Wing, Internship Cell CET, EEE Department CET, SAE INDIA CET, and technical society teams at ASME CET and EVolve Racing CET.
+- **Interactive Playground**: Links to the two standalone browser games.
+- **Contact**: One-click email copy with toast feedback, GitHub and LinkedIn links, and a Formspree-backed contact form.
 
----
+## Preserved Interactive Routes
 
-## 🚀 What's New in This Generation
+The single-page portfolio links to both standalone games, which remain intact for GitHub Pages:
 
-Compared to the previous version, this portfolio has been completely reimagined to offer a richer, more engaging experience:
+- [**Orbital Dodge**](orbital-dodge.html): A fast-paced canvas endurance game.
+- [**Circuit Master**](game.html): A five-level grid-based circuit puzzle with battery and bulb tiles using clean `🔋` and `💡` glyphs.
 
-- **New "Fun Zone"**: Added a dedicated games section featuring *Circuit Master* and *Orbital Dodge* built from scratch.
-- **Enhanced Multi-Page Layout**: Transitioned to a clean, multi-page architecture (Main Page, Experience, and Games) for better content organization.
-- **Overhauled UI/UX & Responsiveness**: Completely updated the CSS to support advanced smooth scrolling, parallax effects, and strict mobile responsiveness without any external frameworks.
-- **Dark/Light Mode Toggle**: Built a custom, system-aware theme switcher for personalized viewing.
+## Local Preview
 
----
-
-## 🔧 How to Run Locally
-
-If you wish to explore the code or run this portfolio on your local machine, follow these simple steps:
-
-1. **Clone the Repository**
+1. Clone the repository:
    ```bash
    git clone https://github.com/aswin-m-kumar/aswin-m-kumar.github.io.git
    ```
-
-2. **Navigate to the Directory**
+2. Open `index.html` directly in a modern browser, or serve the repository locally:
    ```bash
    cd aswin-m-kumar.github.io
+   python3 -m http.server 8000
    ```
+3. Visit `http://localhost:8000/`. Use `http://localhost:8000/game.html` and `http://localhost:8000/orbital-dodge.html` to preview the games.
 
-3. **Open the site**
-   Open the `index.html` file in your preferred web browser, or use an extension like **Live Server** in VS Code for a better development experience.
+No install or build step is required.
 
----
+## Project Files
 
-## 🙏 Acknowledgments
+- `index.html` - Single-page portfolio markup and theme bootstrap.
+- `styles.css` - Liquid Glass tokens, light/dark themes, status pills, ambient layer, and responsive layout.
+- `script.js` - Theme persistence, navigation, scroll-spy, clipboard toast, and contact form behavior.
+- `game.html` - Circuit Master game.
+- `orbital-dodge.html` - Orbital Dodge game.
+- `asset/pfp.png` - Portfolio portrait.
 
-A huge thank you to the open-source community for the inspiration, knowledge, and tools that made building this portfolio possible from scratch.
-
----
-
-## 📬 Contact & Connect
-
-Let's connect! I'm always open to discussing tech, engineering, and new opportunities.
+## Connect
 
 <div align="center">
   <a href="https://linkedin.com/in/aswinmkumar" target="_blank">
@@ -94,10 +100,4 @@ Let's connect! I'm always open to discussing tech, engineering, and new opportun
   <a href="mailto:aswin2k03.mk@gmail.com" target="_blank">
     <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
-</div>
-
-<br/>
-
-<div align="center">
-  <sub><i>This README was last updated in 2026.</i></sub>
 </div>
