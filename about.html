@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Aswin M Kumar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .col-12 { grid-column: span 12; }
+      .col-4 { grid-column: span 4; }
+      @media (max-width: 768px) {
+        .col-4 { grid-column: span 12; }
+        .hero-title {
+          font-size: clamp(1.8rem, 8vw, 3rem);
+          line-height: 1.1;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden selection:bg-threat-red selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="navbar bg-black/70 backdrop-blur-xl border-b border-cyan-400/20 shadow-[0_4px_0_0_#00f0ff22]">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <span class="logo-text uppercase tracking-tighter">Aswin M Kumar</span>
+        </div>
+        <div class="nav-menu" id="primary-navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link active">About</a>
+          <a href="experience.html" class="nav-link">Experience</a>
+          <a href="skills.html" class="nav-link">Skills</a>
+          <a href="projects.html" class="nav-link">Projects</a>
+          <a href="certificates.html" class="nav-link">Certificates</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <button class="theme-toggle" id="themeToggle">
+            <span class="material-icons">light_mode</span>
+          </button>
+        </div>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container flex-grow" style="padding-top: 100px; padding-bottom: 60px;">
+
+      <!-- Header Section -->
+      <header class="section-header" style="margin-bottom: 3rem;">
+        <p class="hero-subtitle">&gt; INITIATING_PROFILE_SCAN</p>
+        <h1 class="hero-title glitch-effect" data-text="SUBJECT_PROFILE" style="max-width: 100%; overflow-wrap: anywhere; word-break: break-word;">SUBJECT_PROFILE</h1>
+      </header>
+
+      <div class="about-grid">
+
+        <!-- Bio Section -->
+        <article class="hero-text col-12" data-reveal="fade-up">
+            <h2 class="hero-subtitle" style="margin-bottom: 1.5rem;">
+                <span class="material-icons" style="vertical-align: middle; font-size: 1.2rem; margin-right: 0.5rem;">fingerprint</span>
+                Subject_Brief
+            </h2>
+            <p class="hero-description" style="text-align: left; margin: 0; font-size: 1.2rem;">
+                EEE undergrad at <strong style="color: var(--primary);">College of Engineering Trivandrum (CET)</strong>, operating at the intersection of <span style="color: var(--secondary);">hardware and software</span>. Building everything from PMSM motor drives and off-grid solar systems to AI-powered web apps and browser games. Currently developing <span style="color: var(--primary);">InternBuddy CET</span> and obsessing over embedded systems + ML integration.
+            </p>
+        </article>
+
+        <!-- Matrix Grids -->
+        <div class="floating-card col-4" data-reveal="fade-up" style="animation-delay: 0.1s;">
+            <div class="card-content">
+                <span class="material-icons">badge</span>
+                <h3>Identity_Matrix</h3>
+                <div class="hero-terminal" style="margin-top: 1.5rem; text-align: left;">
+                    <p><span>&gt;</span> LEVEL: S6 — EEE</p>
+                    <p><span>&gt;</span> INST: CET, KTU</p>
+                    <p><span>&gt;</span> PROJECTS: 10+ Deployed</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="floating-card col-4" data-reveal="fade-up" style="animation-delay: 0.2s;">
+            <div class="card-content">
+                <span class="material-icons">hub</span>
+                <h3>Known_Affiliations</h3>
+                <div class="hero-terminal" style="margin-top: 1.5rem; text-align: left;">
+                    <p><span>&gt;</span> SAEINDIA_CET</p>
+                    <p><span>&gt;</span> INTERNSHIP_CELL_PR</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="floating-card col-4" data-reveal="fade-up" style="animation-delay: 0.3s;">
+            <div class="card-content">
+                <span class="material-icons">satellite</span>
+                <h3>Contact_Uplink</h3>
+                <div class="hero-terminal" style="margin-top: 1.5rem; text-align: left;">
+                    <p><span>&gt;</span> <a href="mailto:aswin2k03.mk@gmail.com" style="color: inherit; text-decoration: none;">Email: aswin2k03.mk@gmail.com</a></p>
+                    <p><span>&gt;</span> <a href="https://github.com/aswin-m-kumar" style="color: inherit; text-decoration: none;">GitHub: aswin-m-kumar</a></p>
+                    <p><span>&gt;</span> <a href="https://aswin-m-kumar.github.io" style="color: inherit; text-decoration: none;">Web: aswin-m-kumar.github.io</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interest Matrix -->
+        <div class="hero-text col-12" data-reveal="fade-up" style="margin-top: 1.5rem;">
+            <h2 class="hero-subtitle" style="margin-bottom: 1rem;">Interest_Matrix</h2>
+            <div class="project-tags" style="justify-content: flex-start;">
+                <span class="tag">Embedded Systems</span>
+                <span class="tag">AI/ML</span>
+                <span class="tag">Cybersecurity</span>
+                <span class="tag">PCB Design</span>
+                <span class="tag">Flutter</span>
+                <span class="tag">UI/UX</span>
+                <span class="tag">Browser Game Dev</span>
+                <span class="tag">Power Electronics</span>
+                <span class="tag">Motor Drives</span>
+                <span class="tag">Solar Energy</span>
+            </div>
+        </div>
+
+        <!-- Current Directive -->
+        <div class="hero-text col-12" data-reveal="fade-up" style="border-color: var(--secondary); background: linear-gradient(160deg, rgba(255,0,85,0.05), rgba(10,11,16,0.8));">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h2 class="hero-subtitle" style="color: var(--secondary);">Current_Directive</h2>
+                    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; color: #fff;">Embedded Systems + ML Integration</h3>
+                    <p style="color: var(--text2); margin-top: 0.5rem; max-width: 800px;">
+                        Executing advanced projects at the convergence of embedded hardware and intelligent software.
+                        Building tools that bridge the gap between academic learning and industry readiness.
+                    </p>
+                </div>
+                <div class="cwb-status" style="align-self: center;">
+                    <span class="status-dot"></span>
+                    ACTIVE_OPERATION
+                </div>
+            </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2025 Aswin M Kumar. Built with passion and code.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
