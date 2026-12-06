@@ -15,50 +15,12 @@ import {
   projects,
 } from '../data/portfolioData.js'
 import { scrollToSection } from '../utils/scroll.js'
-
-const sectionIds = [
-  'case-overview',
-  'case-problem',
-  'case-objectives',
-  'case-approach',
-  'case-architecture',
-  'case-implementation',
-  'case-visuals',
-  'case-challenges',
-  'case-results',
-  'case-attribution',
-]
+import { sectionIds, statusStyles, implementationStyles, stripTodo } from '../utils/constants.js'
 
 const sections = caseStudySections.map((section, index) => ({
   ...section,
   id: sectionIds[index],
 }))
-
-const statusStyles = {
-  live: 'border-lime/60 bg-lime/10 text-lime',
-  research: 'border-accent-slate/60 bg-accent-slate/10 text-accent-slate',
-  progress: 'border-line bg-canvas text-muted',
-  award: 'border-lime bg-lime text-deep',
-}
-
-const implementationStyles = {
-  complete: {
-    badge: 'border-lime/40 bg-lime/10 text-lime',
-    dot: 'border-lime bg-lime',
-  },
-  active: {
-    badge: 'border-accent-slate/60 bg-accent-slate/10 text-accent-slate',
-    dot: 'border-accent-slate bg-accent-slate animate-pulse-dot',
-  },
-  next: {
-    badge: 'border-line bg-canvas text-faint',
-    dot: 'border-line bg-deep',
-  },
-}
-
-function stripTodo(text = '') {
-  return text.replace(/\s*\/\/\s*TODO.*$/i, '').trim()
-}
 
 function CaseSection({ id, number, title, children }) {
   return (

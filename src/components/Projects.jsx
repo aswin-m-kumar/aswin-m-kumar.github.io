@@ -4,13 +4,7 @@ import { projects, sections } from '../data/portfolioData.js'
 import ProjectVisual from './ProjectVisual.jsx'
 import Reveal from './Reveal.jsx'
 import SectionHeading from './SectionHeading.jsx'
-
-const statusStyles = {
-  live: 'border-lime/60 bg-lime/10 text-lime',
-  research: 'border-accent-slate/60 bg-accent-slate/10 text-accent-slate',
-  progress: 'border-line bg-canvas text-muted',
-  award: 'border-lime bg-lime text-deep',
-}
+import { statusStyles } from '../utils/constants.js'
 
 function ProjectLinks({ project }) {
   if (project.links.length === 0) return null
