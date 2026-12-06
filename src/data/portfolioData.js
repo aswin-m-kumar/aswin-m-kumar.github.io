@@ -155,7 +155,7 @@ export const domains = [
 export const about = {
   eyebrow: sections.about.eyebrow,
   title: sections.about.title,
-  portrait: 'public\\assets\\portrait.jpg',
+  portrait: '/assets/portrait.jpg',
   metadata: [
     { label: 'LOCATION', value: 'KERALA, INDIA' },
     { label: 'DEGREE', value: 'B.TECH EEE, CET (2027)' },
