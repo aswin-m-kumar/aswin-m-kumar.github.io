@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Redirecting — Aswin M Kumar</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #101310;
+        color: #f3f4f1;
+        font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+      }
+
+      main {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 24px;
+        text-align: center;
+      }
+
+      p {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #a4aca1;
+      }
+
+      a {
+        display: inline-block;
+        margin-top: 18px;
+        border: 1px solid #303a30;
+        padding: 12px 18px;
+        color: #b5d96a;
+        text-decoration: none;
+      }
+    </style>
+    <script>
+      ;(function () {
+        var path = window.location.pathname.replace(/\/index\.html$/, "")
+        var target = path.indexOf("/project/") === 0 ? "/#" + path : "/#/"
+        window.location.replace(target)
+      })()
+    </script>
+  </head>
+  <body>
+    <main>
+      <div>
+        <p>404 // REROUTING TO THE PORTFOLIO</p>
+        <a href="/#/">Return home ↗</a>
+      </div>
+    </main>
+  </body>
+</html>
